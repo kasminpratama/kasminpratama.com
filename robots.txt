@@ -1,4 +1,41 @@
+User-agent: Googlebot
+Allow: /
+Disallow: /naming/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /naming/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /naming/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /naming/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /naming/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /naming/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /naming/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /naming/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /naming/
+
 User-agent: *
 Allow: /
+Disallow: /naming/
 
 Sitemap: https://kasminpratama.com/sitemap.xml

@@ -1,0 +1,24 @@
+# Kasmin Pratama (Ibenk Maulana)
+
+> Official professional profile of Kasmin Pratama (publicly known as Ibenk Maulana), Founder & Owner of MIVISION (mivision.id) and MIVISION Academy (academy.mivision.id), based in Baubau, Sulawesi Tenggara, Indonesia.
+
+## Identity & Entity Links
+- Name: Kasmin Pratama (alternateName: Ibenk Maulana)
+- Role: Founder & System Integrator at MIVISION
+- Primary Organization: [MIVISION](https://mivision.id/) (`https://mivision.id/#organization`)
+- Education Platform: [MIVISION Academy](https://academy.mivision.id/) (`https://academy.mivision.id/#organization`)
+- Address (MIVISION): Jl. Budi Utomo No.11a, Wangkanapi, Wolio, Baubau, Sulawesi Tenggara 93713, Indonesia
+- Operating Hours: Monday–Saturday 08:00–17:30, Sunday Closed
+- Email: kasminpratama.id@gmail.com | MIVISION Office: info@mivision.id | WhatsApp: +62 822-7777-7577
+
+## Core Technical Focus
+- [CCTV & Surveillance Systems](https://kasminpratama.com/cctv-surveillance/): IP/analog CCTV, NVR/VMS, storage retention, and SPPG BGN (SIPGN) integration.
+- [Network Infrastructure](https://kasminpratama.com/network-infrastructure/): LAN, VLAN, routing, switching, MikroTik, fiber optic, and wireless distribution.
+- [Starlink & Internet Connectivity](https://kasminpratama.com/starlink-connectivity/): Starlink Gen 3 deployment and integration into local networks across Sulawesi Tenggara.
+
+## Certifications
+- Hikvision Certified Security Associate (HCSA): HCSA-HIPC, HCSA-HNET, HCSA-HACE, HCSA-Maintenance, HCSA-Networking.
+
+## Official Social Profiles
+- Personal: [Facebook](https://www.facebook.com/ahlikameracctv), [Instagram](https://www.instagram.com/ibenkworld/)
+- MIVISION Official: [Facebook](https://www.facebook.com/mivision.id/), [Instagram](https://www.instagram.com/mivision.id/), [TikTok](https://www.tiktok.com/@mivision.id)
