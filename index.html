@@ -97,11 +97,18 @@ nav{
 }
 .dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
 h1{
-  font-size:clamp(60px,9vw,132px);
-  line-height:.86;letter-spacing:-.075em;
-  font-weight:800;max-width:800px;
+  font-size:clamp(32px,4.4vw,58px);
+  line-height:1.06;letter-spacing:-.04em;
+  font-weight:800;max-width:820px;
 }
-.hero h1 em{font-style:normal;color:var(--accent)}
+.hero h1 em{
+  display:block;font-style:normal;color:var(--accent);
+  font-size:.68em;line-height:1.12;letter-spacing:-.03em;margin-top:10px;
+}
+.h1-alias{
+  display:block;font-size:.42em;line-height:1.25;letter-spacing:-.01em;
+  font-weight:700;color:var(--muted);margin-top:14px;
+}
 .hero-copy{
   margin-top:38px;max-width:610px;font-size:20px;
   color:var(--muted);line-height:1.65;
@@ -114,6 +121,11 @@ h1{
 .btn.primary{background:var(--dark);color:#fff}
 .btn:hover{transform:translateY(-2px)}
 .hero-side{border-left:1px solid var(--line);padding:0 0 5px 35px}
+.hero-figure{
+  margin:0 0 26px;border:1px solid var(--line);
+  background:var(--surface);overflow:hidden;
+}
+.hero-figure img{display:block;width:100%;height:auto}
 .hero-side p{font-size:13px;color:var(--muted);margin-bottom:24px}
 .side-list{list-style:none}
 .side-list li{
@@ -306,9 +318,13 @@ footer{padding:35px 0}
                        "url":  "https://kasminpratama.com/",
                        "name":  "Kasmin Pratama (Ibenk Maulana) — Technology Systems",
                        "description":  "Kasmin Pratama (Ibenk Maulana), Founder of MIVISION in Baubau, Sulawesi Tenggara: CCTV, SPPG BGN, network infrastructure, Starlink, and MIVISION Academy.",
+                       "dateModified":  "2026-12-17",
                        "isPartOf":  {
                                         "@id":  "https://kasminpratama.com/#website"
                                     },
+                       "breadcrumb":  {
+                                          "@id":  "https://kasminpratama.com/#breadcrumb"
+                                      },
                        "mainEntity":  {
                                           "@id":  "https://kasminpratama.com/#person"
                                       },
@@ -321,7 +337,7 @@ footer{padding:35px 0}
                        "alternateName":  "Ibenk Maulana",
                        "url":  "https://kasminpratama.com/",
                        "email":  "mailto:kasminpratama.id@gmail.com",
-                       "jobTitle":  "Owner \u0026 Technology Practitioner",
+                       "jobTitle":  "Founder \u0026 System Integrator MIVISION",
                        "address":  {
                                        "@type":  "PostalAddress",
                                        "addressLocality":  "Kota Baubau",
@@ -332,6 +348,7 @@ footer{padding:35px 0}
                                                 "@id":  "https://kasminpratama.com/#webpage"
                                             },
                        "sameAs":  [
+                                      "https://kasminpratama.com/",
                                       "https://www.facebook.com/ahlikameracctv",
                                       "https://www.instagram.com/ibenkworld/"
                                   ],
@@ -396,14 +413,11 @@ footer{padding:35px 0}
                        "image":  "https://kasminpratama.com/assets/kasmin-pratama-mivision-field.webp"
                    },
                    {
-                       "@type":  [
-                                     "Organization",
-                                     "ProfessionalService"
-                                 ],
+                       "@type":  "Organization",
                        "@id":  "https://mivision.id/#organization",
                        "name":  "MIVISION",
                        "url":  "https://mivision.id/",
-                       "description":  "Technology System Integrator yang merancang, mengintegrasikan, dan mengimplementasikan infrastruktur teknologi secara komprehensif.",
+                       "description":  "Technology System Integrator designing, integrating, and implementing CCTV, SPPG BGN (SIPGN), Starlink Gen 3, network infrastructure, and software systems in Sulawesi Tenggara, Indonesia.",
                        "telephone":  "+6282277777577",
                        "address":  {
                                        "@type":  "PostalAddress",
@@ -434,10 +448,11 @@ footer{padding:35px 0}
                        "logo":  "https://mivision.id/assets/img/logo-mivision.png",
                        "image":  "https://mivision.id/assets/img/og-mivision.jpg",
                        "sameAs":  [
+                                      "https://academy.mivision.id/",
+                                      "https://kasminpratama.com/",
                                       "https://www.facebook.com/mivision.id/",
                                       "https://www.instagram.com/mivision.id/",
-                                      "https://www.tiktok.com/@mivision.id",
-                                      "https://academy.mivision.id/"
+                                      "https://www.tiktok.com/@mivision.id"
                                   ],
                        "openingHoursSpecification":  [
                                                          {
@@ -460,6 +475,18 @@ footer{padding:35px 0}
                                                "name":  "MIVISION Academy",
                                                "url":  "https://academy.mivision.id/"
                                            }
+                   },
+                   {
+                       "@type":  "BreadcrumbList",
+                       "@id":  "https://kasminpratama.com/#breadcrumb",
+                       "itemListElement":  [
+                                               {
+                                                   "@type":  "ListItem",
+                                                   "position":  1,
+                                                   "name":  "Home",
+                                                   "item":  "https://kasminpratama.com/"
+                                               }
+                                           ]
                    }
                ]
 }
@@ -468,6 +495,7 @@ footer{padding:35px 0}
 
 <body>
 
+<header>
 <nav aria-label="Primary navigation">
   <div class="container nav-inner">
     <a href="#home" class="brand">KASMIN<span>.</span></a>
@@ -484,13 +512,14 @@ footer{padding:35px 0}
       aria-expanded="false" aria-controls="mobile-navigation">+</button>
   </div>
 </nav>
+</header>
 
 <main id="main-content">
 <section class="hero" id="home" aria-labelledby="page-title">
   <div class="container hero-grid">
     <div>
       <div class="eyebrow"><span class="dot"></span> Professional Profile</div>
-      <h1 id="page-title">KASMIN<br><em>PRATAMA</em></h1>
+      <h1 id="page-title">Kasmin Pratama <span class="h1-alias">(Ibenk Maulana)</span> <em>— Technology System Integrator</em></h1>
 <p class="hero-copy">
   Kasmin Pratama, also known as Ibenk Maulana, is the owner of MIVISION and a hands-on technology practitioner based in Kota Baubau, Sulawesi Tenggara. His professional focus includes CCTV and surveillance systems, network infrastructure, Starlink and internet connectivity, and practical technology implementation.
 </p>
@@ -501,6 +530,12 @@ footer{padding:35px 0}
     </div>
 
     <aside class="hero-side">
+      <figure class="hero-figure">
+        <img src="/assets/kasmin-pratama-mivision-field.webp"
+          alt="Kasmin Pratama (Ibenk Maulana) — Founder &amp; System Integrator MIVISION"
+          width="1448" height="1086" loading="eager" decoding="async" fetchpriority="high">
+      </figure>
+
       <p>Professional focus</p>
       <ul class="side-list">
         <li><a href="/cctv-surveillance/">CCTV &amp; Surveillance Systems</a></li>

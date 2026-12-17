@@ -1,3 +1,8 @@
+# robots.txt — https://kasminpratama.com/
+# AI / LLM reference documents for crawlers and answer engines:
+#   https://kasminpratama.com/llms.txt        (concise profile summary)
+#   https://kasminpratama.com/llms-full.txt   (complete verified facts + FAQ)
+
 User-agent: Googlebot
 Allow: /
 Disallow: /naming/
@@ -26,7 +31,31 @@ User-agent: PerplexityBot
 Allow: /
 Disallow: /naming/
 
+User-agent: Perplexity-User
+Allow: /
+Disallow: /naming/
+
 User-agent: ClaudeBot
+Allow: /
+Disallow: /naming/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /naming/
+
+User-agent: Meta-ExternalAgent
+Allow: /
+Disallow: /naming/
+
+User-agent: CCBot
+Allow: /
+Disallow: /naming/
+
+User-agent: Amazonbot
+Allow: /
+Disallow: /naming/
+
+User-agent: Bytespider
 Allow: /
 Disallow: /naming/
 
