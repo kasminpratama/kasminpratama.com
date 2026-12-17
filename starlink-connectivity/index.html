@@ -102,590 +102,418 @@
 }
 </script>
 
-  <style>
-    :root {
-      --bg: #f4f3f0;
-      --surface: #ffffff;
-      --text: #18191d;
-      --muted: #65676f;
-      --line: #d9d7d1;
-      --accent: #321493;
-      --max: 1120px;
-    }
-
-    * { box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: Arial, Helvetica, sans-serif;
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .container {
-      width: min(calc(100% - 48px), var(--max));
-      margin: 0 auto;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(244, 243, 240, .94);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .nav {
-      min-height: 74px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 32px;
-    }
-
-    .brand {
-      font-size: 1.2rem;
-      font-weight: 800;
-      letter-spacing: -.04em;
-    }
-
-    .brand span { color: var(--accent); }
-
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      font-size: .82rem;
-      color: var(--muted);
-    }
-
-    nav a:hover,
-    nav a[aria-current="page"] { color: var(--text); }
-
-    main { overflow: hidden; }
-
-    section {
-      padding: 100px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .hero { padding: 120px 0 105px; }
-
-    .eyebrow {
-      margin: 0 0 22px;
-      color: var(--accent);
-      font-size: .72rem;
-      font-weight: 800;
-      letter-spacing: .2em;
-    }
-
-    h1, h2, h3 {
-      margin: 0;
-      letter-spacing: -.045em;
-      line-height: 1.05;
-    }
-
-    h1 {
-      max-width: 1000px;
-      font-size: clamp(3.1rem, 7.4vw, 7rem);
-    }
-
-    h2 {
-      max-width: 830px;
-      font-size: clamp(2.1rem, 4vw, 4.2rem);
-    }
-
-    h3 { font-size: 1.4rem; }
-
-    .lead {
-      max-width: 790px;
-      margin: 35px 0 0;
-      color: var(--muted);
-      font-size: clamp(1.05rem, 2vw, 1.35rem);
-    }
-
-    .intro-grid,
-    .two-col {
-      display: grid;
-      grid-template-columns: .9fr 1.1fr;
-      gap: 100px;
-      align-items: start;
-    }
-
-    .body-copy {
-      max-width: 720px;
-      color: var(--muted);
-      font-size: 1.05rem;
-    }
-
-    .body-copy p:first-child { margin-top: 0; }
-
-    .focus-list,
-    .component-list {
-      margin-top: 60px;
-      border-top: 1px solid var(--line);
-    }
-
-    .focus-item,
-    .component-item {
-      display: grid;
-      grid-template-columns: 95px 1fr;
-      gap: 28px;
-      padding: 38px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .number {
-      padding-top: 5px;
-      color: var(--accent);
-      font-size: .75rem;
-      font-weight: 800;
-      letter-spacing: .12em;
-    }
-
-    .focus-item p,
-    .component-item p {
-      max-width: 710px;
-      margin: 13px 0 0;
-      color: var(--muted);
-    }
-
-    .process {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      margin-top: 60px;
-      border-top: 1px solid var(--line);
-      border-left: 1px solid var(--line);
-    }
-
-    .process-item {
-      min-height: 270px;
-      padding: 28px;
-      border-right: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .process-item .number {
-      display: block;
-      margin-bottom: 60px;
-    }
-
-    .process-item p {
-      margin: 14px 0 0;
-      color: var(--muted);
-      font-size: .9rem;
-    }
-
-    .note {
-      margin-top: 38px;
-      padding: 28px 30px;
-      border-left: 3px solid var(--accent);
-      background: rgba(50, 20, 147, .045);
-      color: var(--muted);
-    }
-
-    .experience-box {
-      margin-top: 60px;
-      padding: 45px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-    }
-
-    .experience-box p {
-      max-width: 790px;
-      color: var(--muted);
-    }
-
-    .scope-list {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px 28px;
-      padding: 0;
-      margin: 32px 0 0;
-      list-style: none;
-      color: var(--muted);
-      font-size: .92rem;
-    }
-
-    .scope-list li::before {
-      content: "— ";
-      color: var(--accent);
-    }
-
-    .related-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1px;
-      margin-top: 55px;
-      background: var(--line);
-      border: 1px solid var(--line);
-    }
-
-    .card {
-      min-height: 250px;
-      padding: 35px;
-      background: var(--bg);
-    }
-
-    .card .number {
-      display: block;
-      margin-bottom: 55px;
-    }
-
-    .card p {
-      margin: 14px 0 0;
-      color: var(--muted);
-      font-size: .92rem;
-    }
-
-    .related-card { transition: background .2s ease; }
-    .related-card:hover { background: #ebe9e3; }
-
-    .arrow {
-      display: inline-block;
-      margin-top: 35px;
-      color: var(--accent);
-      font-size: 1.3rem;
-    }
-
-    .closing {
-      padding: 120px 0;
-      border-bottom: 0;
-    }
-
-    .closing p {
-      max-width: 850px;
-      margin: 35px 0 0;
-      color: var(--muted);
-      font-size: clamp(1.15rem, 2.2vw, 1.6rem);
-    }
-
-    footer {
-      padding: 40px 0;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: .82rem;
-    }
-
-    .footer-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .menu-btn {
-      display: none;
-      background: none;
-      border: 0;
-      font-size: 24px;
-      line-height: 1;
-      color: var(--text);
-      cursor: pointer;
-      padding: 8px;
-    }
-
-    .mobile-nav-links {
-      display: flex;
-      gap: 24px;
-      align-items: center;
-    }
-
-    @media (max-width: 900px) {
-      .menu-btn {
-        display: block;
-        position: relative;
-        z-index: 102;
-      }
-
-      header .nav {
-        position: relative;
-      }
-
-      header nav {
-        display: block;
-      }
-
-      .mobile-nav-links {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0;
-        padding: 10px 20px 18px;
-        background: rgba(244,243,240,.98);
-        backdrop-filter: blur(12px);
-        border-bottom: 1px solid var(--line);
-        z-index: 101;
-      }
-
-      nav.nav-open .mobile-nav-links {
-        display: flex;
-      }
-
-      .mobile-nav-links a {
-        display: block;
-        padding: 14px 0;
-        border-top: 1px solid var(--line);
-      }
-
-      .mobile-nav-links a:first-child {
-        border-top: 0;
-      }
-
-      .menu-btn[aria-expanded="true"] {
-        transform: rotate(45deg);
-      }
-
-
-
-    @media (max-width: 900px) {
-
-      .intro-grid,
-      .two-col {
-        grid-template-columns: 1fr;
-        gap: 45px;
-      }
-
-      .process { grid-template-columns: 1fr 1fr; }
-      .related-grid { grid-template-columns: 1fr; }
-      .scope-list { grid-template-columns: 1fr 1fr; }
-    }
-
-    @media (max-width: 600px) {
-      .container {
-        width: min(calc(100% - 36px), var(--max));
-      }
-
-      .nav { min-height: 66px; }
-      section { padding: 72px 0; }
-      .hero { padding: 95px 0 75px; }
-
-      h1 { font-size: clamp(3rem, 15vw, 5rem); }
-
-      .focus-item,
-      .component-item {
-        grid-template-columns: 58px 1fr;
-        gap: 16px;
-      }
-
-      .process { grid-template-columns: 1fr; }
-      .process-item { min-height: 220px; }
-      .scope-list { grid-template-columns: 1fr; }
-      .experience-box { padding: 30px 24px; }
-      .footer-row { flex-direction: column; }
-    }
-  </style>
+<link rel="stylesheet" href="/assets/css/theme.css">
 </head>
 
 <body>
-  <header>
-  <div class="container nav">
-    <a class="brand" href="/" aria-label="Kasmin Pratama Home">
-      KASMIN<span>.</span>
-    </a>
 
+<header>
+  <div class="container nav">
+    <a class="brand" href="/" aria-label="Kasmin Pratama Home">KASMIN<span>.</span></a>
     <nav aria-label="Primary navigation">
-      <div class="mobile-nav-links" id="mobile-navigation">
+      <div class="nav-links" id="mobile-navigation">
         <a href="/#about">About</a>
-       <a href="/#expertise">Expertise</a>
+        <a href="/#expertise">Expertise</a>
         <a href="/#certifications">Certifications</a>
         <a href="/#background">Background</a>
         <a href="/#work">Selected Work</a>
         <a href="/#mivision">MIVISION</a>
         <a href="/#contact">Contact</a>
       </div>
+      <button class="menu-btn" type="button" aria-label="Open navigation menu"
+        aria-expanded="false" aria-controls="mobile-navigation">+</button>
     </nav>
-
-    <button
-      class="menu-btn"
-      type="button"
-      aria-label="Open navigation menu"
-      aria-expanded="false"
-      aria-controls="mobile-navigation"
-    >+</button>
   </div>
 </header>
 
-  <main>
-    <section class="hero">
-      <div class="container">
-        <p class="eyebrow">03 / PROFESSIONAL EXPERTISE</p>
-        <h1>Starlink &amp; Internet Connectivity.</h1>
-        <p class="lead">Based in Kota Baubau, Sulawesi Tenggara, I work with Starlink and internet connectivity as part of a wider network, from the physical installation of Starlink equipment to the network that distributes the connection to the systems that depend on it.</p>
-      </div>
-    </section>
+<main id="main-content">
 
-    <section>
-      <div class="container intro-grid">
-        <div>
-          <p class="eyebrow">OVERVIEW</p>
-          <h2>Getting the connection working is only part of the job.</h2>
-        </div>
-        <div class="body-copy">
-          <p>With a satellite internet installation, the position of the terminal, cable routing, power, router configuration, and the network behind the connection all affect how the system is used in practice.</p>
-          <p>My work in this area focuses on putting those pieces together so the internet connection can become a usable part of the site's network, rather than treating the Starlink terminal as an isolated device.</p>
-        </div>
-      </div>
-    </section>
+<section class="hero">
+  <div class="container">
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Starlink &amp; Internet Connectivity</span>
+      <span class="crumb-coord">03 · ID-SG</span>
+    </nav>
+    <p class="eyebrow"><span class="dot" aria-hidden="true"></span> 03 / Professional Expertise</p>
+    <h1>Starlink &amp; Internet Connectivity.</h1>
+    <p class="lead">
+      Based in Kota Baubau, Sulawesi Tenggara, I work with Starlink and internet connectivity
+      as part of a wider network, from the physical installation of Starlink equipment to the
+      network that distributes the connection to the systems that depend on it.
+    </p>
+    <p class="hero-meta">
+      <span>Installation</span>
+      <span>Router Configuration</span>
+      <span>Network Integration</span>
+      <span>Troubleshooting</span>
+    </p>
+  </div>
+</section>
 
-    <section>
-      <div class="container">
-        <p class="eyebrow">PROFESSIONAL FOCUS</p>
-        <h2>Where I work within a connectivity deployment.</h2>
-        <div class="focus-list">
-          <article class="focus-item"><div class="number">01</div><div><h3>Site &amp; Equipment Preparation</h3><p>I review the installation environment, equipment, cable path, power arrangement, and the network that will use the connection before putting the system into service.</p></div></article>
-          <article class="focus-item"><div class="number">02</div><div><h3>Terminal Installation</h3><p>The physical installation includes selecting a suitable location, mounting the terminal where required, routing the cable, and making sure the installation is practical to maintain.</p></div></article>
-          <article class="focus-item"><div class="number">03</div><div><h3>Router &amp; Network Integration</h3><p>Starlink can be used with its own network equipment or integrated with third-party networking equipment, depending on the hardware and the requirements of the installation.</p></div></article>
-          <article class="focus-item"><div class="number">04</div><div><h3>Local Network Distribution</h3><p>The internet connection may need to be distributed to switches, access points, computers, CCTV systems, or other network-connected equipment. The local network has to be configured around that requirement.</p></div></article>
-          <article class="focus-item"><div class="number">05</div><div><h3>Connectivity Troubleshooting</h3><p>When a connection does not behave as expected, I work through the physical connection, equipment status, network configuration, and communication path rather than assuming the problem is limited to the internet service itself.</p></div></article>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <div class="container">
-        <p class="eyebrow">IMPLEMENTATION APPROACH</p>
-        <h2>A practical sequence from installation to operation.</h2>
-        <div class="process">
-          <article class="process-item"><span class="number">01</span><h3>Assess</h3><p>Understand the site, intended use, installation position, cable route, power, and downstream network requirements.</p></article>
-          <article class="process-item"><span class="number">02</span><h3>Install</h3><p>Deploy the terminal and supporting equipment with attention to mounting, cable routing, and the physical environment.</p></article>
-          <article class="process-item"><span class="number">03</span><h3>Configure</h3><p>Configure the Starlink equipment and, where applicable, the router or network equipment connected to it.</p></article>
-          <article class="process-item"><span class="number">04</span><h3>Integrate</h3><p>Connect the internet service to the local network and the systems that need network access.</p></article>
-          <article class="process-item"><span class="number">05</span><h3>Verify</h3><p>Check the connection, network communication, and the operation of the equipment using the completed network path.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <div class="container two-col">
-        <div><p class="eyebrow">TECHNICAL CONSIDERATIONS</p><h2>The details around the terminal matter.</h2></div>
-        <div class="body-copy">
-          <p>A Starlink installation is affected by the physical environment as well as the network configuration. Obstructions can interrupt the satellite link, while an unsuitable cable route, power arrangement, or network configuration can create problems further downstream.</p>
-          <p>For that reason, I treat the installation as one system: terminal, connection path, power, router, local network, and the devices using the connection.</p>
-        </div>
-      </div>
-      <div class="container">
-        <div class="component-list">
-          <article class="component-item"><div class="number">01</div><div><h3>Clear View of the Sky</h3><p>Starlink provides an obstruction-checking tool in its app. Trees, buildings, poles, and other objects can interfere with the connection, so the installation position should be assessed before permanent mounting.</p></div></article>
-          <article class="component-item"><div class="number">02</div><div><h3>Ethernet &amp; Network Handoff</h3><p>When the connection is handed to another router or network, the physical Ethernet path and the configuration of the receiving WAN interface become part of the installation.</p></div></article>
-          <article class="component-item"><div class="number">03</div><div><h3>Third-Party Router Integration</h3><p>Starlink supports third-party router configurations on supported hardware. The exact connection method and whether bypass mode is required depend on the Starlink kit and router generation.</p></div></article>
-          <article class="component-item"><div class="number">04</div><div><h3>Local Network Design</h3><p>Once the internet connection reaches the site network, routing, switching, wireless access, addressing, and connected devices need to be considered together.</p></div></article>
-          <article class="component-item"><div class="number">05</div><div><h3>Verification &amp; Troubleshooting</h3><p>When service is unavailable, useful checks include the Starlink app alerts, obstruction status, router status, cabling, power, and the configuration of the downstream network.</p></div></article>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <div class="container two-col">
-        <div><p class="eyebrow">NETWORK INTEGRATION</p><h2>Starlink is one part of the network.</h2></div>
-        <div class="body-copy">
-          <p>In a real installation, the internet connection usually has somewhere to go. It may feed a router, switch, wireless access points, CCTV equipment, computers, or other network-connected systems.</p>
-          <p>This is where the Starlink work connects with my broader focus on network infrastructure. The goal is not simply to establish an internet link, but to make that link useful within the network that surrounds it.</p>
-        </div>
-      </div>
-      <div class="container"><div class="note">Related expertise: <a href="/network-infrastructure/"><strong>Network Infrastructure</strong></a> and <a href="/cctv-surveillance/"><strong>CCTV &amp; Surveillance Systems</strong></a>.</div></div>
-    </section>
-
-    <section>
-      <div class="container">
-        <p class="eyebrow">PRACTICAL EXPERIENCE</p>
-        <h2>Selected experience.</h2>
-        <div class="experience-box">
-          <h3>Starlink Deployment &amp; Connectivity Integration</h3>
-          <p>This section is reserved for documented installations and technical work that can be described accurately. I prefer to record the actual site conditions, equipment, scope of work, and result rather than publish a generic project description.</p>
-          <ul class="scope-list"><li>Site assessment</li><li>Terminal installation</li><li>Cable routing</li><li>Router configuration</li><li>Network integration</li><li>Connectivity testing</li></ul>
-          <div class="note">Project records can be added with the installation date, general location, Starlink hardware, network equipment, my role, the technical requirement, work performed, result, and one or two representative photographs.</div>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <div class="container two-col">
-        <div><p class="eyebrow">TECHNICAL REFERENCES</p><h2>Working from the hardware and documentation.</h2></div>
-        <div class="body-copy">
-          <p>Starlink hardware and network behaviour vary between generations and kits. For that reason, I refer to the documentation for the specific hardware involved rather than applying one configuration to every installation.</p>
-          <p><a href="https://starlink.com/support" target="_blank" rel="noopener"><strong>Starlink Support</strong></a> provides the current installation, obstruction, router, Ethernet, and troubleshooting guidance for supported hardware.</p>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <div class="container">
-        <p class="eyebrow">RELATED EXPERTISE</p><h2>Connected areas of technology implementation.</h2>
-        <div class="related-grid">
-          <a class="card related-card" href="/cctv-surveillance/"><span class="number">01</span><h3>CCTV &amp; Surveillance Systems</h3><p>Practical implementation and supporting infrastructure for CCTV and surveillance environments.</p><span class="arrow" aria-hidden="true">↗</span></a>
-          <a class="card related-card" href="/network-infrastructure/"><span class="number">02</span><h3>Network Infrastructure</h3><p>Local network connectivity and infrastructure supporting connected technology systems.</p><span class="arrow" aria-hidden="true">↗</span></a>
-          <a class="card related-card" href="/"><span class="number">HOME</span><h3>Professional Profile</h3><p>Return to the main professional profile of Kasmin Pratama.</p><span class="arrow" aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-    </section>
-
-    <section class="closing">
-      <div class="container"><p class="eyebrow">PROFESSIONAL FOCUS</p><h2>A connection is useful when the network around it works.</h2><p>My focus is on the practical side of connectivity: installing the equipment, understanding the network around it, integrating the connection with other systems, and checking that the completed setup works as intended.</p></div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container footer-row">
-      <span>© 2026 Kasmin Pratama</span>
-      <a href="/">Back to Professional Profile</a>
+<section>
+  <div class="container intro-grid">
+    <div>
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Overview</p>
+      <h2>Getting the connection working is only part of the job.</h2>
     </div>
-  </footer>
-<script>
-(() => {
-  const nav = document.querySelector('nav[aria-label="Primary navigation"]');
-  const menuButton = document.querySelector('.menu-btn');
-  const navLinks = document.getElementById('mobile-navigation');
+    <div class="body-copy">
+      <p>
+        With a satellite internet installation, the position of the terminal, cable routing,
+        power, router configuration, and the network behind the connection all affect how the
+        system is used in practice.
+      </p>
+      <p>
+        My work in this area focuses on putting those pieces together so the internet
+        connection can become a usable part of the site's network, rather than treating the
+        Starlink terminal as an isolated device.
+      </p>
+    </div>
+  </div>
+</section>
 
-  if (!nav || !menuButton || !navLinks) return;
+<section>
+  <div class="container">
+    <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Professional focus</p>
+    <h2>Where I work within a connectivity deployment.</h2>
+    <div class="focus-list">
+      <article class="focus-item">
+        <div class="number">01</div>
+        <div>
+          <h3>Site &amp; Equipment Preparation</h3>
+          <p>
+            I review the installation environment, equipment, cable path, power arrangement,
+            and the network that will use the connection before putting the system into
+            service.
+          </p>
+        </div>
+      </article>
+      <article class="focus-item">
+        <div class="number">02</div>
+        <div>
+          <h3>Terminal Installation</h3>
+          <p>
+            The physical installation includes selecting a suitable location, mounting the
+            terminal where required, routing the cable, and making sure the installation is
+            practical to maintain.
+          </p>
+        </div>
+      </article>
+      <article class="focus-item">
+        <div class="number">03</div>
+        <div>
+          <h3>Router &amp; Network Integration</h3>
+          <p>
+            Starlink can be used with its own network equipment or integrated with third-party
+            networking equipment, depending on the hardware and the requirements of the
+            installation.
+          </p>
+        </div>
+      </article>
+      <article class="focus-item">
+        <div class="number">04</div>
+        <div>
+          <h3>Local Network Distribution</h3>
+          <p>
+            The internet connection may need to be distributed to switches, access points,
+            computers, CCTV systems, or other network-connected equipment. The local network
+            has to be configured around that requirement.
+          </p>
+        </div>
+      </article>
+      <article class="focus-item">
+        <div class="number">05</div>
+        <div>
+          <h3>Connectivity Troubleshooting</h3>
+          <p>
+            When a connection does not behave as expected, I work through the physical
+            connection, equipment status, network configuration, and communication path
+            rather than assuming the problem is limited to the internet service itself.
+          </p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
 
-  const closeMenu = () => {
-    nav.classList.remove('nav-open');
-    menuButton.setAttribute('aria-expanded', 'false');
-    menuButton.setAttribute('aria-label', 'Open navigation menu');
-  };
+<section>
+  <div class="container">
+    <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Implementation approach</p>
+    <h2>A practical sequence from installation to operation.</h2>
+    <div class="process">
+      <article class="process-item">
+        <span class="number">01</span>
+        <h3>Assess</h3>
+        <p>
+          Understand the site, intended use, installation position, cable route, power, and
+          downstream network requirements.
+        </p>
+      </article>
+      <article class="process-item">
+        <span class="number">02</span>
+        <h3>Install</h3>
+        <p>
+          Deploy the terminal and supporting equipment with attention to mounting, cable
+          routing, and the physical environment.
+        </p>
+      </article>
+      <article class="process-item">
+        <span class="number">03</span>
+        <h3>Configure</h3>
+        <p>
+          Configure the Starlink equipment and, where applicable, the router or network
+          equipment connected to it.
+        </p>
+      </article>
+      <article class="process-item">
+        <span class="number">04</span>
+        <h3>Integrate</h3>
+        <p>
+          Connect the internet service to the local network and the systems that need
+          network access.
+        </p>
+      </article>
+      <article class="process-item">
+        <span class="number">05</span>
+        <h3>Verify</h3>
+        <p>
+          Check the connection, network communication, and the operation of the equipment
+          using the completed network path.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
 
-  menuButton.addEventListener('click', () => {
-    const isOpen = nav.classList.toggle('nav-open');
+<section>
+  <div class="container two-col">
+    <div>
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Technical considerations</p>
+      <h2>The details around the terminal matter.</h2>
+    </div>
+    <div class="body-copy">
+      <p>
+        A Starlink installation is affected by the physical environment as well as the
+        network configuration. Obstructions can interrupt the satellite link, while an
+        unsuitable cable route, power arrangement, or network configuration can create
+        problems further downstream.
+      </p>
+      <p>
+        For that reason, I treat the installation as one system: terminal, connection path,
+        power, router, local network, and the devices using the connection.
+      </p>
+    </div>
+  </div>
+  <div class="container">
+    <div class="component-list">
+      <article class="component-item">
+        <div class="number">01</div>
+        <div>
+          <h3>Clear View of the Sky</h3>
+          <p>
+            Starlink provides an obstruction-checking tool in its app. Trees, buildings,
+            poles, and other objects can interfere with the connection, so the installation
+            position should be assessed before permanent mounting.
+          </p>
+        </div>
+      </article>
+      <article class="component-item">
+        <div class="number">02</div>
+        <div>
+          <h3>Ethernet &amp; Network Handoff</h3>
+          <p>
+            When the connection is handed to another router or network, the physical Ethernet
+            path and the configuration of the receiving WAN interface become part of the
+            installation.
+          </p>
+        </div>
+      </article>
+      <article class="component-item">
+        <div class="number">03</div>
+        <div>
+          <h3>Third-Party Router Integration</h3>
+          <p>
+            Starlink supports third-party router configurations on supported hardware. The
+            exact connection method and whether bypass mode is required depend on the
+            Starlink kit and router generation.
+          </p>
+        </div>
+      </article>
+      <article class="component-item">
+        <div class="number">04</div>
+        <div>
+          <h3>Local Network Design</h3>
+          <p>
+            Once the internet connection reaches the site network, routing, switching,
+            wireless access, addressing, and connected devices need to be considered
+            together.
+          </p>
+        </div>
+      </article>
+      <article class="component-item">
+        <div class="number">05</div>
+        <div>
+          <h3>Verification &amp; Troubleshooting</h3>
+          <p>
+            When service is unavailable, useful checks include the Starlink app alerts,
+            obstruction status, router status, cabling, power, and the configuration of the
+            downstream network.
+          </p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
 
-    menuButton.setAttribute('aria-expanded', String(isOpen));
-    menuButton.setAttribute(
-      'aria-label',
-      isOpen ? 'Close navigation menu' : 'Open navigation menu'
-    );
-  });
+<section>
+  <div class="container two-col">
+    <div>
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Network integration</p>
+      <h2>Starlink is one part of the network.</h2>
+    </div>
+    <div class="body-copy">
+      <p>
+        In a real installation, the internet connection usually has somewhere to go. It may
+        feed a router, switch, wireless access points, CCTV equipment, computers, or other
+        network-connected systems.
+      </p>
+      <p>
+        This is where the Starlink work connects with my broader focus on network
+        infrastructure. The goal is not simply to establish an internet link, but to make
+        that link useful within the network that surrounds it.
+      </p>
+    </div>
+  </div>
+  <div class="container">
+    <div class="note">
+      Related expertise:
+      <a href="/network-infrastructure/"><strong>Network Infrastructure</strong></a>
+      and
+      <a href="/cctv-surveillance/"><strong>CCTV &amp; Surveillance Systems</strong></a>.
+    </div>
+  </div>
+</section>
 
-  navLinks.addEventListener('click', (event) => {
-    if (event.target.closest('a')) {
-      closeMenu();
-    }
-  });
+<section>
+  <div class="container">
+    <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Practical experience</p>
+    <h2>Selected experience.</h2>
+    <div class="experience-box">
+      <h3>Starlink Deployment &amp; Connectivity Integration</h3>
+      <p>
+        This section is reserved for documented installations and technical work that can be
+        described accurately. I prefer to record the actual site conditions, equipment, scope
+        of work, and result rather than publish a generic project description.
+      </p>
+      <ul class="scope-list">
+        <li>Site assessment</li>
+        <li>Terminal installation</li>
+        <li>Cable routing</li>
+        <li>Router configuration</li>
+        <li>Network integration</li>
+        <li>Connectivity testing</li>
+      </ul>
+      <div class="note">
+        Project records can be added with the installation date, general location, Starlink
+        hardware, network equipment, my role, the technical requirement, work performed,
+        result, and one or two representative photographs.
+      </div>
+    </div>
+  </div>
+</section>
 
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') {
-      closeMenu();
-    }
-  });
+<section>
+  <div class="container two-col">
+    <div>
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Technical references</p>
+      <h2>Working from the hardware and documentation.</h2>
+    </div>
+    <div class="body-copy">
+      <p>
+        Starlink hardware and network behaviour vary between generations and kits. For that
+        reason, I refer to the documentation for the specific hardware involved rather than
+        applying one configuration to every installation.
+      </p>
+      <p>
+        <a href="https://starlink.com/support" target="_blank" rel="noopener"><strong>Starlink Support</strong></a>
+        provides the current installation, obstruction, router, Ethernet, and troubleshooting
+        guidance for supported hardware.
+      </p>
+    </div>
+  </div>
+</section>
 
-  window.addEventListener('resize', () => {
-    if (window.innerWidth > 900) {
-      closeMenu();
-    }
-  });
-})();
-</script>
+<section>
+  <div class="container">
+    <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Related expertise</p>
+    <h2>Connected areas of technology implementation.</h2>
+    <div class="related-grid">
+      <a class="card related-card" href="/cctv-surveillance/">
+        <span class="number">01</span>
+        <h3>CCTV &amp; Surveillance Systems</h3>
+        <p>
+          Practical implementation and supporting infrastructure for CCTV and surveillance
+          environments.
+        </p>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="card related-card" href="/network-infrastructure/">
+        <span class="number">02</span>
+        <h3>Network Infrastructure</h3>
+        <p>
+          Local network connectivity and infrastructure supporting connected technology
+          systems.
+        </p>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="card related-card" href="/">
+        <span class="number">HOME</span>
+        <h3>Professional Profile</h3>
+        <p>Return to the main professional profile of Kasmin Pratama.</p>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="container">
+    <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Professional focus</p>
+    <h2>A connection is useful when the network around it works.</h2>
+    <p>
+      My focus is on the practical side of connectivity: installing the equipment,
+      understanding the network around it, integrating the connection with other systems,
+      and checking that the completed setup works as intended.
+    </p>
+    <div class="cta-box">
+      <h3>Discuss a technical requirement</h3>
+      <p>
+        For a project, system review, or technical discussion, contact me through the
+        professional profile.
+      </p>
+      <a class="cta-link" href="/#contact">Go to contact →</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container footer-row">
+    <div class="footer-id">
+      <span class="footer-mark">KASMIN<span>.</span> © 2026 Kasmin Pratama</span>
+      <span class="footer-note">Professional Profile · Technology Systems</span>
+    </div>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="/">Home</a>
+      <a href="/cctv-surveillance/">CCTV</a>
+      <a href="/network-infrastructure/">Network</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="/assets/js/app.js" defer></script>
 </body>
 </html>
