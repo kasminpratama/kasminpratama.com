@@ -15,6 +15,7 @@
 - [CCTV & Surveillance Systems](https://kasminpratama.com/cctv-surveillance/): IP/analog CCTV, NVR/VMS, storage retention, and SPPG BGN (SIPGN) integration.
 - [Network Infrastructure](https://kasminpratama.com/network-infrastructure/): LAN, VLAN, routing, switching, MikroTik, fiber optic, and wireless distribution.
 - [Starlink & Internet Connectivity](https://kasminpratama.com/starlink-connectivity/): Starlink Gen 3 deployment and integration into local networks across Sulawesi Tenggara.
+- [SPPG BGN CCTV Integration](https://kasminpratama.com/sppg-bgn-cctv-integration/): technical architecture for SIPGN — 10+ 3 MP ONVIF/RTSP IP cameras, 30-day NVR, Ubuntu Mini PC (kernel 6.8+), symmetric LAN, VPN enrollment, and CCTV Agent workflow.
 
 ## Certifications
 - Hikvision Certified Security Associate (HCSA): HCSA-HIPC, HCSA-HNET, HCSA-HACE, HCSA-Maintenance, HCSA-Networking.

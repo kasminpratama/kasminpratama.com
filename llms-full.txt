@@ -117,12 +117,27 @@ Hikvision Certified Security Associate (HCSA) credentials listed on the profile.
 
 Direct involvement in the installation, configuration, integration, troubleshooting, and implementation of practical technology systems — the common thread across the three specialisations above, and the fourth focus area listed on the profile.
 
+### 4.5 SPPG BGN CCTV Integration — https://kasminpratama.com/sppg-bgn-cctv-integration/
+
+**Core position:** an SPPG kitchen CCTV system only reaches SIPGN when every architecture layer is correct. Technical reference using the official entity terms SPPG, BGN, SIPGN, cctv-sipgn.bgn.go.id, MBG, KPPG, Mini PC Ubuntu, ONVIF/RTSP, H.264, VPN enrollment, and CCTV Agent.
+
+**System architecture (five components):** (1) at least 10 IP cameras at 3 MP, ONVIF/RTSP, H.264, infrared illumination, IP67 housings for outdoor positions; (2) an NVR/DVR recorder with a hard disk of at least 1 TB and 30-day retention; (3) an Ubuntu Mini PC — 4 core / 4 thread processor released in 2023 or later, 8 GB DDR4/DDR5 RAM, 128 GB NVMe SSD, x86_64, kernel 6.8+ recommended; (4) a wired LAN connection (not Wi-Fi) plus symmetric internet of at least 50 Mbps 1:1; (5) a BGN VPN connection to SIPGN.
+
+**Provisioning workflow (six stages):** (1) hardware and network preparation; (2) Ubuntu Linux installation; (3) network connectivity test; (4) VPN BGN activation and enrollment; (5) CCTV Agent installation; (6) channel mapping and online-status verification at cctv-sipgn.bgn.go.id.
+
+**Coverage zones and privacy rules:** mandatory coverage of ingredient receiving, dry storage, wet storage/chiller, preparation, cooking/processing, portioning/packing, washing, distribution/loading, and entry/exit doors. Cameras are prohibited in toilets and changing rooms.
+
+**Common field issues:** asymmetric internet (for example 100 Mbps download / 20 Mbps upload does not meet the 50 Mbps 1:1 requirement); analog DVR or legacy 2 MP cameras without ONVIF/RTSP; unstable Wi-Fi connections (LAN is required); verification documents not ready for KPPG.
+
+**Disambiguation:** Kasmin Pratama / MIVISION provides independent technical integration and is NOT part of Badan Gizi Nasional (BGN). Survey, implementation, and RAB enquiries are handled through https://mivision.id/layanan/cctv-sppg-bgn
+
 ## 5. Canonical URLs of This Website
 
 - https://kasminpratama.com/ — professional profile (home)
 - https://kasminpratama.com/cctv-surveillance/ — CCTV & Surveillance Systems
 - https://kasminpratama.com/network-infrastructure/ — Network Infrastructure
 - https://kasminpratama.com/starlink-connectivity/ — Starlink & Internet Connectivity
+- https://kasminpratama.com/sppg-bgn-cctv-integration/ — SPPG BGN CCTV Integration (Ubuntu Mini PC & SIPGN)
 - Sitemap: https://kasminpratama.com/sitemap.xml
 - Crawler guidance: https://kasminpratama.com/robots.txt — search and AI crawlers are allowed; `/naming/` is excluded and is not part of this knowledge base
 - Concise profile summary: https://kasminpratama.com/llms.txt

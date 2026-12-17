@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SPPG BGN CCTV Integration (Ubuntu &amp; SIPGN) — Kasmin Pratama</title>
+<meta name="description" content="Technical architecture for SPPG BGN (SIPGN) CCTV integration: 10+ 3MP ONVIF/RTSP IP cameras, 30-day NVR, Ubuntu Mini PC (kernel 6.8+), VPN &amp; LAN readiness."/>
+<meta name="geo.region" content="ID-SG"/>
+<meta name="geo.placename" content="Baubau, Sulawesi Tenggara"/>
+<meta name="geo.position" content="-5.4692;122.6394"/>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"/>
+<link rel="canonical" href="https://kasminpratama.com/sppg-bgn-cctv-integration/"/>
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+
+<meta property="og:type" content="article"/>
+<meta property="og:site_name" content="Kasmin Pratama"/>
+<meta property="og:title" content="SPPG BGN CCTV Integration (Ubuntu &amp; SIPGN) — Kasmin Pratama"/>
+<meta property="og:description" content="Technical architecture for SPPG BGN (SIPGN) CCTV integration: 10+ 3MP ONVIF/RTSP IP cameras, 30-day NVR, Ubuntu Mini PC (kernel 6.8+), VPN &amp; LAN readiness."/>
+<meta property="og:url" content="https://kasminpratama.com/sppg-bgn-cctv-integration/"/>
+<meta property="og:image" content="https://kasminpratama.com/assets/og-kasmin-pratama.jpg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:locale" content="en_US"/>
+<meta property="article:modified_time" content="2026-12-17T00:00:00+08:00"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="SPPG BGN CCTV Integration (Ubuntu &amp; SIPGN) — Kasmin Pratama"/>
+<meta name="twitter:description" content="Technical architecture for SPPG BGN (SIPGN) CCTV integration: 10+ 3MP ONVIF/RTSP IP cameras, 30-day NVR, Ubuntu Mini PC (kernel 6.8+), VPN &amp; LAN readiness."/>
+<meta name="twitter:image" content="https://kasminpratama.com/assets/og-kasmin-pratama.jpg"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://kasminpratama.com/sppg-bgn-cctv-integration/#webpage",
+      "url": "https://kasminpratama.com/sppg-bgn-cctv-integration/",
+      "name": "SPPG BGN CCTV Integration (Ubuntu & SIPGN) — Kasmin Pratama",
+      "description": "Technical architecture for SPPG BGN (SIPGN) CCTV integration: 10+ 3MP ONVIF/RTSP IP cameras, 30-day NVR, Ubuntu Mini PC (kernel 6.8+), VPN & LAN readiness.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-17",
+      "isPartOf": {
+        "@id": "https://kasminpratama.com/#website"
+      },
+      "about": {
+        "@id": "https://kasminpratama.com/sppg-bgn-cctv-integration/#service"
+      },
+      "mainEntity": {
+        "@id": "https://kasminpratama.com/sppg-bgn-cctv-integration/#service"
+      },
+      "breadcrumb": {
+        "@id": "https://kasminpratama.com/sppg-bgn-cctv-integration/#breadcrumb"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://kasminpratama.com/sppg-bgn-cctv-integration/#service",
+      "name": "SPPG BGN CCTV Integration (Ubuntu Mini PC & SIPGN)",
+      "serviceType": "SPPG BGN (SIPGN) CCTV system integration",
+      "description": "Independent technical integration of SPPG BGN (SIPGN) CCTV: 3 MP ONVIF/RTSP IP camera planning, 30-day NVR recording, Ubuntu Mini PC preparation, VPN enrollment, CCTV Agent installation, and channel mapping verification.",
+      "provider": {
+        "@id": "https://mivision.id/#organization"
+      },
+      "areaServed": "Sulawesi Tenggara, Indonesia",
+      "url": "https://kasminpratama.com/sppg-bgn-cctv-integration/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://kasminpratama.com/sppg-bgn-cctv-integration/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://kasminpratama.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "SPPG BGN CCTV Integration",
+          "item": "https://kasminpratama.com/sppg-bgn-cctv-integration/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://kasminpratama.com/sppg-bgn-cctv-integration/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many cameras and how much storage does an SPPG BGN CCTV system need?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The reference specification is at least 10 IP cameras at 3 MP with ONVIF/RTSP support, H.264 video, and infrared illumination, with IP67 housings for outdoor positions. The recorder should carry at least 1 TB of storage so footage is retained for 30 days."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the minimum Ubuntu Mini PC specifications for SIPGN?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A 4 core / 4 thread processor released in 2023 or later, 8 GB of DDR4 or DDR5 RAM, a 128 GB NVMe SSD, and x86_64 architecture. Kernel 6.8 or newer is recommended so the CCTV Agent runs reliably."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does an SPPG BGN site need a symmetric internet connection?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The requirement is a wired LAN connection and symmetric internet of at least 50 Mbps 1:1. A line measured at 100 Mbps download and 20 Mbps upload does not qualify, because the upload side is far below 50 Mbps."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why must cameras, NVR, and Mini PC use cable instead of Wi-Fi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Wi-Fi links fluctuate and drop, which interrupts camera streams and the VPN tunnel to SIPGN. Every camera, the recorder, and the Mini PC should reach the network through a switch on cable, with wireless treated only as a documented exception."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Kasmin Pratama part of Badan Gizi Nasional (BGN)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Kasmin Pratama / MIVISION provides independent technical integration and is NOT part of Badan Gizi Nasional (BGN). The cctv-sipgn.bgn.go.id portal belongs to BGN, and official technical guidance is issued by BGN and KPPG."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/assets/css/theme.css">
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="brand" href="/" aria-label="Kasmin Pratama Home">KASMIN<span>.</span></a>
+    <nav aria-label="Primary navigation">
+      <div class="nav-links" id="mobile-navigation">
+        <a href="/#about">About</a>
+        <a href="/#expertise">Expertise</a>
+        <a href="/#certifications">Certifications</a>
+        <a href="/#background">Background</a>
+        <a href="/#work">Selected Work</a>
+        <a href="/#mivision">MIVISION</a>
+        <a href="/#contact">Contact</a>
+      </div>
+      <button class="menu-btn" type="button" aria-label="Open navigation menu"
+        aria-expanded="false" aria-controls="mobile-navigation">+</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main-content">
+
+<section class="hero">
+  <div class="container">
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">SPPG BGN CCTV Integration</span>
+      <span class="crumb-coord">ID-SG · Baubau</span>
+    </nav>
+    <p class="eyebrow"><span class="dot" aria-hidden="true"></span> 04 / Technical Reference</p>
+    <h1>SPPG BGN CCTV Integration (Ubuntu Mini PC &amp; SIPGN).</h1>
+    <p class="lead">
+      A field reference architecture for connecting an SPPG kitchen CCTV system to the BGN
+      SIPGN platform: at least 10 IP cameras, a 30-day recorder, an Ubuntu Mini PC, a wired
+      LAN with symmetric internet, and an enrolled VPN tunnel.
+    </p>
+    <p class="hero-meta">
+      <span>SPPG · BGN</span>
+      <span>SIPGN</span>
+      <span>10+ IP Cameras</span>
+      <span>Ubuntu Mini PC</span>
+      <span>VPN Enrollment</span>
+    </p>
+    <div class="note">
+      Kasmin Pratama / MIVISION provides independent technical integration and is NOT part of
+      Badan Gizi Nasional (BGN). This page is written from field practice as a technical
+      reference; it does not replace the official guidance issued by BGN and KPPG.
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <p class="eyebrow"><span class="dot" aria-hidden="true"></span> 01 / Architecture</p>
+    <h2>System Architecture Overview</h2>
+    <p class="section-intro">
+      An SPPG BGN CCTV system is built from five layers that must all be in place before the
+      site can stream to SIPGN: at least 10 IP cameras, a recorder with 30-day retention, an
+      Ubuntu Mini PC, a wired LAN with symmetric internet, and an enrolled BGN VPN tunnel.
+    </p>
+    <div class="component-list">
+      <article class="component-item">
+        <div class="number">01</div>
+        <div>
+          <h3>IP Cameras (10+ Units, 3 MP)</h3>
+          <p>
+            At least 10 IP cameras at 3 MP or higher, ONVIF/RTSP compliant, H.264 encoding,
+            infrared illumination for night operation, and IP67 rated housings for outdoor
+            positions.
+          </p>
+        </div>
+      </article>
+      <article class="component-item">
+        <div class="number">02</div>
+        <div>
+          <h3>NVR / DVR Recorder (1 TB+, 30-Day Retention)</h3>
+          <p>
+            A network video recorder receives every camera stream locally. Storage of at least
+            1 TB is specified so recorded footage is retained for 30 days, independently of the
+            stream that leaves the site.
+          </p>
+        </div>
+      </article>
+      <article class="component-item">
+        <div class="number">03</div>
+        <div>
+          <h3>Ubuntu Mini PC (CCTV Agent Host)</h3>
+          <p>
+            4 core / 4 thread processor released in 2023 or later, 8 GB DDR4/DDR5 RAM, 128 GB
+            NVMe SSD, x86_64 architecture, Ubuntu with kernel 6.8 or newer recommended. This
+            machine runs the CCTV Agent that publishes the channels to SIPGN.
+          </p>
+        </div>
+      </article>
+      <article class="component-item">
+        <div class="number">04</div>
+        <div>
+          <h3>Wired LAN &amp; Symmetric Internet</h3>
+          <p>
+            Cameras, recorder, and Mini PC connect through a switch on cable — not Wi-Fi. The
+            internet service must be symmetric at 50 Mbps 1:1 minimum, because the agent pushes
+            video upstream to the BGN platform.
+          </p>
+        </div>
+      </article>
+      <article class="component-item">
+        <div class="number">05</div>
+        <div>
+          <h3>VPN BGN to SIPGN</h3>
+          <p>
+            A VPN tunnel from the Ubuntu Mini PC into the BGN network, activated through
+            enrollment. The tunnel is what allows the SIPGN portal at cctv-sipgn.bgn.go.id to
+            reach the agent and show channel status as online.
+          </p>
+        </div>
+      </article>
+    </div>
+    <div class="note">
+      All five layers are interdependent. A correct camera set with an asymmetric internet line,
+      or a compliant Mini PC on a wireless link, will still fail verification because the
+      upstream stream to SIPGN is the part being tested.
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <p class="eyebrow"><span class="dot" aria-hidden="true"></span> 02 / Provisioning</p>
+    <h2>Ubuntu Mini PC, VPN Enrollment &amp; CCTV Agent Workflow</h2>
+    <p class="section-intro">
+      Bringing an SPPG site onto SIPGN takes six stages in a fixed order: prepare the hardware
+      and network, install Ubuntu Linux, test connectivity, enroll the BGN VPN, install the
+      CCTV Agent, then map every channel and confirm online status at cctv-sipgn.bgn.go.id.
+    </p>
+    <div class="component-list">
+      <article class="component-item">
+        <div class="number">01</div>
+        <div>
+          <h3>Hardware &amp; Network Preparation</h3>
+          <p>
+            Mount the cameras and recorder, place the Mini PC on a stable spot near the switch,
+            run cable to every device, and confirm the internet service is symmetric before any
+            software work begins.
+          </p>
+        </div>
+      </article>
+      <article class="component-item">
+        <div class="number">02</div>
+        <div>
+          <h3>Ubuntu Linux Installation</h3>
+          <p>
+            Install Ubuntu on the Mini PC with an x86_64 build, a fixed IP address on the local
+            LAN, and a current kernel (6.8 or newer recommended) so the CCTV Agent can load the
+            drivers it needs.
+          </p>
+        </div>
+      </article>
+      <article class="component-item">
+        <div class="number">03</div>
+        <div>
+          <h3>Network Connectivity Test</h3>
+          <p>
+            Verify the Mini PC can reach the internet, measure download and upload separately,
+            and resolve the SIPGN portal host. An asymmetric result at this stage stops the
+            process until the line is corrected.
+          </p>
+        </div>
+      </article>
+      <article class="component-item">
+        <div class="number">04</div>
+        <div>
+          <h3>VPN BGN Activation &amp; Enrollment</h3>
+          <p>
+            Submit the site data for VPN enrollment, apply the issued configuration to the Mini
+            PC, and confirm the tunnel is up and stable across a restart before continuing.
+          </p>
+        </div>
+      </article>
+      <article class="component-item">
+        <div class="number">05</div>
+        <div>
+          <h3>CCTV Agent Installation</h3>
+          <p>
+            Install the CCTV Agent on Ubuntu, register the site, and point the agent at the RTSP
+            streams exposed by the cameras or recorder. The agent is the only device that talks
+            to SIPGN.
+          </p>
+        </div>
+      </article>
+      <article class="component-item">
+        <div class="number">06</div>
+        <div>
+          <h3>Channel Mapping &amp; Online Verification</h3>
+          <p>
+            Map each physical camera position to its channel number, submit the mapping, and
+            check at cctv-sipgn.bgn.go.id that every channel shows online with a live image
+            before verification.
+          </p>
+        </div>
+      </article>
+    </div>
+    <div class="note">
+      The order matters. Enrolling the VPN before the network is proven symmetric, or
+      installing the agent before the RTSP streams are tested locally, produces failures that
+      are difficult to trace from the portal side.
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <p class="eyebrow"><span class="dot" aria-hidden="true"></span> 03 / Coverage</p>
+    <h2>Camera Coverage Zones &amp; Privacy Rules</h2>
+    <p class="section-intro">
+      Every operational area of the SPPG kitchen must be covered, while toilets and changing
+      rooms are prohibited locations. The nine zones below are the minimum coverage set for a
+      site serving the MBG programme.
+    </p>
+    <ul class="scope-list">
+      <li>Ingredient receiving (penerimaan bahan)</li>
+      <li>Dry storage (gudang kering)</li>
+      <li>Wet storage &amp; chiller (gudang basah)</li>
+      <li>Preparation area (persiapan)</li>
+      <li>Cooking &amp; processing (pengolahan)</li>
+      <li>Portioning &amp; packing (pemorsian)</li>
+      <li>Washing area (pencucian)</li>
+      <li>Distribution &amp; loading (distribusi)</li>
+      <li>Entry and exit doors (pintu masuk-keluar)</li>
+    </ul>
+    <div class="note">
+      Cameras must not be installed in toilets or changing rooms. Where a corridor or door
+      camera could see into one of those rooms, the mounting position or angle is adjusted so
+      that only the operational area is recorded.
+    </div>
+    <div class="note">
+      SPPG (Satuan Pelayanan Pemenuhan Gizi) is the BGN service unit that produces MBG meals.
+      The camera set is designed around food handling flow — receiving, storage, preparation,
+      cooking, packing, washing, and dispatch — so that footage can be used for hygiene and
+      quality review, with KPPG verification as the reference point.
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <p class="eyebrow"><span class="dot" aria-hidden="true"></span> 04 / Field notes</p>
+    <h2>Common Field Issues &amp; Verification Checklist</h2>
+    <p class="section-intro">
+      Four problems account for most failed integrations: an asymmetric internet line, an analog
+      DVR or legacy 2 MP cameras without ONVIF/RTSP, an unstable Wi-Fi connection, and
+      verification documents that are not ready when KPPG arrives.
+    </p>
+    <div class="technical-table-wrap">
+      <table class="technical-table">
+        <thead>
+          <tr>
+            <th>Field issue</th>
+            <th>What appears on site</th>
+            <th>What to do before verification</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Asymmetric internet</td>
+            <td>The line measures about 100 Mbps download but only 20 Mbps upload, so the stream to SIPGN collapses.</td>
+            <td>The requirement is 50 Mbps 1:1 symmetric. Upgrade or replace the service, then repeat the speed test before scheduling verification.</td>
+          </tr>
+          <tr>
+            <td>Analog DVR / 2 MP cameras</td>
+            <td>Cameras are coax or 2 MP without ONVIF/RTSP, so the agent has no stream to pull.</td>
+            <td>Replace with 3 MP ONVIF/RTSP IP cameras and an NVR, then test each RTSP URL locally.</td>
+          </tr>
+          <tr>
+            <td>Wi-Fi connection</td>
+            <td>Cameras or the Mini PC sit on a wireless network; the stream drops and the tunnel resets.</td>
+            <td>Cable every camera, the recorder, and the Mini PC through the switch. Wi-Fi is not a valid path to SIPGN.</td>
+          </tr>
+          <tr>
+            <td>Verification documents</td>
+            <td>The system streams, but no speed test record, channel mapping, or retention evidence is available.</td>
+            <td>Prepare the verification pack before KPPG arrives so the site can be demonstrated in one visit.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="experience-box">
+      <h3>Verification readiness pack</h3>
+      <p>
+        In field practice, these items are requested during KPPG verification. The official list
+        is issued by KPPG; this checklist reflects what is usually asked for on site.
+      </p>
+      <ul class="scope-list">
+        <li>Upload and download test results</li>
+        <li>Camera to channel mapping list</li>
+        <li>Recorder retention (30 days)</li>
+        <li>Mini PC specification record</li>
+        <li>VPN enrollment confirmation</li>
+        <li>Portal status screenshots</li>
+      </ul>
+      <div class="note">
+        A channel that is mapped but offline, or online but showing the wrong room, is treated
+        the same as a missing camera. Check the mapping twice against the physical positions.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container two-col">
+    <div>
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span> 05 / Scope</p>
+      <h2>Scope, Disclaimer &amp; Commercial Reference</h2>
+    </div>
+    <div>
+      <div class="body-copy">
+        <p>
+          Kasmin Pratama / MIVISION provides independent technical integration and is NOT part
+          of Badan Gizi Nasional (BGN). SPPG, BGN, SIPGN, and the cctv-sipgn.bgn.go.id portal
+          are official units and systems of the Indonesian government; the technical
+          requirements referenced here are issued by BGN and checked through KPPG.
+        </p>
+        <p>
+          The scope of independent technical work covers site survey and camera point planning,
+          equipment specification (3 MP ONVIF/RTSP IP cameras, NVR and storage, Ubuntu Mini PC),
+          LAN cabling and switching, symmetric internet review, Ubuntu and kernel preparation,
+          VPN enrollment assistance, CCTV Agent installation, channel mapping, and verification
+          readiness.
+        </p>
+        <p>
+          No pricing, package, or procurement value is quoted on this page. Budget figures
+          belong to a site-specific RAB (budget estimate) prepared after the survey, because
+          camera count, cable length, mounting height, and power availability differ between
+          locations.
+        </p>
+      </div>
+      <div class="note">
+        For survey, implementation, and RAB work, see the
+        <a href="https://mivision.id/layanan/cctv-sppg-bgn" target="_blank" rel="noopener">CCTV SPPG BGN service scope at MIVISION</a>.
+      </div>
+      <div class="cta-box">
+        <h3>Survey, implementation, and RAB</h3>
+        <p>
+          Commercial and installation enquiries for SPPG BGN CCTV are handled through MIVISION.
+          Project contact through this professional profile is also available.
+        </p>
+        <a class="cta-link" href="https://mivision.id/layanan/cctv-sppg-bgn" target="_blank" rel="noopener">View the service scope →</a>
+        <p class="source-note">
+          Or <a href="/#contact">contact Kasmin Pratama through the professional profile</a>.
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="related-grid">
+      <a class="card related-card" href="/cctv-surveillance/">
+        <span class="number">01</span>
+        <h3>CCTV &amp; Surveillance Systems</h3>
+        <p>
+          Camera, recorder, storage, and network work that sits underneath every SPPG
+          integration.
+        </p>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="card related-card" href="/network-infrastructure/">
+        <span class="number">02</span>
+        <h3>Network Infrastructure</h3>
+        <p>
+          LAN, VLAN, routing, switching, and the wired path that carries camera streams and the
+          VPN tunnel.
+        </p>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="card related-card" href="/starlink-connectivity/">
+        <span class="number">03</span>
+        <h3>Starlink &amp; Internet Connectivity</h3>
+        <p>
+          Internet connectivity for sites where the symmetric upstream link is the limiting
+          factor.
+        </p>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <p class="eyebrow"><span class="dot" aria-hidden="true"></span> 06 / Common questions</p>
+    <h2>Frequently Asked Questions</h2>
+    <p class="section-intro">
+      Short technical answers about camera count, Ubuntu Mini PC specifications, internet
+      symmetry, cabling, and independence from BGN.
+    </p>
+    <div class="faq-list">
+      <article class="faq-item">
+        <h3>How many cameras and how much storage does an SPPG BGN CCTV system need?</h3>
+        <p>The reference specification is at least 10 IP cameras at 3 MP with ONVIF/RTSP support, H.264 video, and infrared illumination, with IP67 housings for outdoor positions. The recorder should carry at least 1 TB of storage so footage is retained for 30 days.</p>
+      </article>
+      <article class="faq-item">
+        <h3>What are the minimum Ubuntu Mini PC specifications for SIPGN?</h3>
+        <p>A 4 core / 4 thread processor released in 2023 or later, 8 GB of DDR4 or DDR5 RAM, a 128 GB NVMe SSD, and x86_64 architecture. Kernel 6.8 or newer is recommended so the CCTV Agent runs reliably.</p>
+      </article>
+      <article class="faq-item">
+        <h3>Does an SPPG BGN site need a symmetric internet connection?</h3>
+        <p>Yes. The requirement is a wired LAN connection and symmetric internet of at least 50 Mbps 1:1. A line measured at 100 Mbps download and 20 Mbps upload does not qualify, because the upload side is far below 50 Mbps.</p>
+      </article>
+      <article class="faq-item">
+        <h3>Why must cameras, NVR, and Mini PC use cable instead of Wi-Fi?</h3>
+        <p>Wi-Fi links fluctuate and drop, which interrupts camera streams and the VPN tunnel to SIPGN. Every camera, the recorder, and the Mini PC should reach the network through a switch on cable, with wireless treated only as a documented exception.</p>
+      </article>
+      <article class="faq-item">
+        <h3>Is Kasmin Pratama part of Badan Gizi Nasional (BGN)?</h3>
+        <p>No. Kasmin Pratama / MIVISION provides independent technical integration and is NOT part of Badan Gizi Nasional (BGN). The cctv-sipgn.bgn.go.id portal belongs to BGN, and official technical guidance is issued by BGN and KPPG.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container footer-row">
+    <div class="footer-id">
+      <span class="footer-mark">KASMIN<span>.</span> © 2026 Kasmin Pratama</span>
+      <span class="footer-note">Professional Profile · Technology Systems</span>
+    </div>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="/">Home</a>
+      <a href="/cctv-surveillance/">CCTV</a>
+      <a href="/network-infrastructure/">Network</a>
+      <a href="/starlink-connectivity/">Starlink</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="/assets/js/app.js" defer></script>
+</body>
+</html>
+
